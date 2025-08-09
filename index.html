@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alina4Lang</title>
+
+  <!-- Шрифты и иконки -->
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet"/>
+  <script src="https://unpkg.com/scrollreveal"></script>
+
+  <style>
+    :root {
+      --bg-dark: #0e0e0e;
+      --bg-alt: #111;
+      --text: #f2f2f2;
+      --accent: #b084cc;
+      --accent2: #8fd3f4;
+      --divider: rgba(255,255,255,0.05);
+      --transition: 0.3s ease;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body {
+      background: var(--bg-dark);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    header {
+      position: sticky; top:0; width:100%;
+      background: rgba(0,0,0,0.6);
+      padding:20px 40px;
+      display:flex; justify-content:space-between; align-items:center;
+      z-index:1000;
+    }
+    .burger-menu { cursor:pointer; display:flex; flex-direction:column; }
+    .burger-menu .line {
+      width:24px; height:3px; background:var(--text); margin:3px 0;
+      transition:transform .2s;
+    }
+    nav.nav-menu {
+      position:fixed; top:0; left:-100%;
+      width:70%; height:100%;
+      background: rgba(0,0,0,0.9);
+      padding:100px 20px;
+      transition:left var(--transition);
+      z-index:999;
+    }
+    nav.nav-menu.open { left:0; }
+    nav.nav-menu a {
+      display:block; color:var(--text); font-size:24px;
+      margin:15px 0; text-decoration:none;
+      transition:color var(--transition);
+    }
+    nav.nav-menu a:hover { color:var(--accent2); }
+    .social-icons a {
+      color:var(--text); margin-left:16px; font-size:20px;
+      transition:color var(--transition);
+    }
+    .social-icons a:hover { color:var(--accent2); }
+
+    /* Hero */
+    #hero {
+      position:relative; height:100vh;
+      background:url('avatar.JPG') center/cover no-repeat;
+      display:flex; align-items:center; justify-content:center;
+      text-align:center; padding:0 20px; overflow:hidden;
+    }
+    #hero::before {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(0,0,0,0.5), transparent 60%);
+      z-index:1;
+    }
+    #hero canvas {
+      position:absolute; top:0; left:0; width:100%; height:100%;
+      z-index:2; pointer-events:none;
+    }
+    .hero-content {
+      position:relative; z-index:3; max-width:700px;
+      animation:fadeInUp 1s ease-out both;
+    }
+    .hero-content h1 {
+      font-family:'Unbounded',sans-serif;
+      font-size:52px; color:var(--accent);
+      margin-bottom:16px;
+      animation:pulseText 3s infinite ease-in-out;
+    }
+    .hero-content p {
+      font-size:20px; margin-bottom:24px;
+      animation:pulseText 3s infinite ease-in-out;
+    }
+    .hero-content .button {
+      background:var(--accent2); color:#000;
+      padding:14px 28px; font-size:18px;
+      border:none; border-radius:50px;
+      font-weight:600; text-decoration:none;
+      display:inline-flex; align-items:center; gap:8px;
+      box-shadow:0 0 15px rgba(143,211,244,0.4);
+      animation:pulseText 2s infinite ease-in-out;
+      transition:transform var(--transition);
+    }
+    .hero-content .button:hover { transform:scale(1.05); }
+
+    /* About Me */
+    #about {
+      padding:100px 20px; background:var(--bg-alt);
+    }
+    #about h2 {
+      font-family:'Unbounded',sans-serif;
+      font-size:36px; color:var(--accent);
+      text-align:center; margin-bottom:24px;
+      animation:pulseText 3s infinite ease-in-out;
+    }
+    #about .about-content {
+      max-width:800px; margin:0 auto; line-height:1.6;
+    }
+    #about .about-content h3 {
+      font-size:28px; margin-top:24px; margin-bottom:16px; color:var(--accent2);
+    }
+    #about .about-content p { margin-bottom:16px; }
+    #about .about-content ul {
+      margin-left:20px; margin-bottom:16px;
+      list-style:disc inside;
+    }
+
+    /* Types (Тарифы) */
+    .types-section {
+      padding:100px 20px;
+      border-top:1px solid var(--divider);
+      border-bottom:1px solid var(--divider);
+      position:relative;
+    }
+    .types-section canvas {
+      position:absolute; top:0; left:0;
+      width:100%; height:100%; z-index:1; pointer-events:none;
+    }
+    .types-section h2 {
+      font-family:'Unbounded',sans-serif;
+      font-size:40px; color:var(--accent);
+      text-align:left; margin-bottom:32px; position:relative; z-index:2;
+      animation:pulseText 3s infinite ease-in-out;
+    }
+    .accordion-container {
+      max-width:600px; margin:0 auto; position:relative; z-index:2;
+    }
+    .accordion {
+      border:2px solid var(--accent); border-radius:8px;
+      background:var(--bg-alt); margin-bottom:20px; overflow:hidden;
+    }
+    .accordion summary {
+      list-style:none; cursor:pointer;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:16px 24px; font-size:22px; font-weight:600;
+      color:var(--text); transition:color var(--transition);
+      animation:pulseText 3s infinite ease-in-out;
+    }
+    .accordion summary i {
+      font-size:28px; color:var(--accent); margin-right:12px;
+    }
+    .accordion summary:hover { color:var(--accent2); }
+    .accordion summary::-webkit-details-marker { display:none; }
+    .accordion summary::after {
+      content:'+'; font-size:26px; font-weight:bold;
+      transition:transform var(--transition);
+    }
+    .accordion[open] summary::after {
+      content:'–'; transform:rotate(180deg);
+    }
+    .accordion .content {
+      padding:0 24px 16px; font-size:16px; line-height:1.6;
+      max-height:0; overflow:hidden; transition:max-height .4s ease;
+      text-align:left;
+    }
+    .accordion[open] .content { max-height:200px; }
+
+    /* Resources */
+    #resources {
+      padding:100px 20px; background:var(--bg-dark);
+    }
+    #resources .resources-frame {
+      max-width:800px; margin:0 auto; padding:32px;
+      border:2px solid var(--accent2); border-radius:8px;
+      background:var(--bg-alt); text-align:center;
+    }
+    #resources h2 {
+      font-family:'Unbounded',sans-serif;
+      font-size:36px; color:var(--accent2);
+      margin-bottom:32px;
+      animation:pulseText 3s infinite ease-in-out;
+    }
+    .resource-cards {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:24px; margin-bottom:24px;
+    }
+    .resource-card {
+      border:1px solid var(--divider); border-radius:4px;
+      overflow:hidden; background:var(--bg-dark);
+      transition:transform var(--transition), border-color var(--transition);
+      padding:16px;
+    }
+    .resource-card:hover {
+      transform:translateY(-4px);
+      border-color:var(--accent);
+    }
+    .resource-card .info {
+      text-align:left;
+    }
+    .resource-card .info h3 {
+      font-size:20px; margin-bottom:8px; color:var(--accent);
+      animation:pulseText 3s infinite ease-in-out;
+    }
+    .resource-card .info p {
+      font-size:14px; line-height:1.5; opacity:0.8;
+    }
+    .resources-button {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:12px 28px; font-size:18px; font-weight:600;
+      color:#000; background:var(--accent2); border-radius:50px;
+      text-decoration:none; box-shadow:0 0 10px rgba(143,211,244,0.4);
+      animation:pulseText 2s infinite ease-in-out;
+      transition:transform var(--transition);
+    }
+    .resources-button:hover {
+      transform:scale(1.05);
+    }
+
+    /* Courses (GetCourse) */
+    #courses {
+      padding:100px 20px; text-align:center;
+    }
+    #courses h2 {
+      font-family:'Unbounded',sans-serif;
+      font-size:36px; color:var(--accent); margin-bottom:16px;
+      animation:pulseText 3s infinite ease-in-out;
+    }
+    #courses p {
+      font-size:18px; max-width:600px;
+      margin:0 auto 32px; line-height:1.5;
+    }
+    .courses-button {
+      background:var(--accent); color:#fff; padding:14px 32px; font-size:18px;
+      border:none; border-radius:50px; display:inline-flex; align-items:center;
+      gap:8px; box-shadow:0 0 15px rgba(176,132,204,0.4);
+      animation:pulseText 2s infinite ease-in-out;
+      transition:transform var(--transition);
+    }
+    .courses-button:hover { transform:scale(1.05); }
+
+    /* Reviews */
+    #reviews {
+      padding:100px 20px; background:var(--bg-alt);
+    }
+    #reviews h2 {
+      font-family:'Unbounded',sans-serif;
+      font-size:36px; color:var(--accent2);
+      text-align:center; margin-bottom:32px;
+      animation:pulseText 3s infinite ease-in-out;
+    }
+    #reviews .resource-cards {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px;
+    }
+    #reviews .resource-card {
+      border:1px solid var(--divider); border-radius:4px;
+      overflow:hidden; background:var(--bg-dark);
+      transition:transform var(--transition), border-color var(--transition);
+      padding:24px;
+    }
+    #reviews .resource-card:hover {
+      transform:translateY(-4px); border-color:var(--accent);
+    }
+    #reviews .resource-card p {
+      font-size:16px; line-height:1.6; margin-bottom:16px;
+    }
+    #reviews .author {
+      font-weight:600; color:var(--accent);
+    }
+
+    /* Collaboration */
+    #collaboration {
+      padding:100px 20px; text-align:center; background:var(--bg-alt);
+    }
+    #collaboration h2 {
+      font-family:'Unbounded',sans-serif;
+      font-size:36px; color:var(--accent2); margin-bottom:24px;
+      animation:pulseText 3s infinite ease-in-out;
+    }
+    #collaboration p {
+      font-size:18px; max-width:600px; margin:0 auto 32px; line-height:1.5;
+    }
+    .collab-button {
+      background:var(--accent); color:#fff; padding:14px 32px; font-size:18px;
+      border:none; border-radius:50px; display:inline-flex; align-items:center;
+      gap:8px; box-shadow:0 0 15px rgba(176,132,204,0.4);
+      animation:pulseText 2s infinite ease-in-out;
+      transition:transform var(--transition);
+    }
+    .collab-button:hover { transform:scale(1.05); }
+
+    /* Back to top */
+    #toTop {
+      position:fixed; bottom:24px; right:24px;
+      width:48px; height:48px;
+      background:var(--accent); color:#000;
+      border-radius:50%; display:none; align-items:center; justify-content:center;
+      font-size:24px; cursor:pointer; z-index:1000;
+      animation:pulseText 2s infinite ease-in-out;
+      transition:transform var(--transition);
+    }
+    #toTop:hover { transform:scale(1.1); }
+
+    footer {
+      padding:40px 20px; text-align:center; background:var(--bg-alt);
+    }
+    footer p { color:#888; font-size:14px; }
+
+    @keyframes fadeInUp {
+      from { opacity:0; transform:translateY(20px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+    @keyframes pulseText {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    @media (max-width:768px) {
+      .hero-content h1 { font-size:36px; }
+      .hero-content p, .hero-content .button,
+      .resources-button, .collab-button, .courses-button {
+        font-size:16px; padding:12px 24px;
+      }
+      #about h2, .types-section h2, #resources h2,
+      #courses h2, #reviews h2, #collaboration h2 {
+        font-size:28px;
+      }
+      .accordion summary { font-size:18px; padding:14px 20px; }
+      .accordion .content { font-size:14px; padding:0 20px 12px; }
+      nav.nav-menu { width:100%; }
+      .resource-cards, #reviews .resource-cards {
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="burger-menu" id="burger">
+      <div class="line"></div><div class="line"></div><div class="line"></div>
+    </div>
+    <nav class="nav-menu" id="nav-menu">
+      <a href="#hero">Главная</a>
+      <a href="#about">Обо мне</a>
+      <a href="#types">Тарифы</a>
+      <a href="#resources">Материалы</a>
+      <a href="#courses">GetCourse</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#collaboration">Сотрудничество</a>
+      <a href="#footer">Контакты</a>
+    </nav>
+    <span class="social-icons">
+      <a href="#"><i class="bi bi-instagram"></i></a>
+      <a href="#"><i class="bi bi-telegram"></i></a>
+      <a href="#"><i class="bi bi-youtube"></i></a>
+    </span>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero">
+    <canvas id="hero-stars"></canvas>
+    <div class="hero-content">
+      <h1>Alina4Lang</h1>
+      <p>Let’s make English your second nature</p>
+      <a href="#about" class="button"><i class="bi bi-arrow-down-circle-fill"></i> Узнать больше</a>
+    </div>
+  </section>
+
+  <!-- About Me -->
+  <section id="about">
+    <h2>Обо мне</h2>
+    <div class="about-content">
+      <h3>Английский, который открывает двери</h3>
+      <p>Я работаю с людьми, для которых важно звучать уверенно, умно и достойно — на любом языке.</p>
+      <p>Мои уроки — это не просто грамматика и слова. Это:</p>
+      <ul>
+        <li>развитие речи без акцента и стеснения</li>
+        <li>язык, на котором можно флиртовать, вести переговоры и вдохновлять</li>
+        <li>структура и эстетика в подаче, чтобы вы гордились собой в каждом разговоре</li>
+      </ul>
+      <p>Станьте человеком, которого приятно слушать — и невозможно забыть.</p>
+
+      <h3>Английский, как часть образа жизни</h3>
+      <p>Я создаю пространство, где английский становится не обязанностью, а удовольствием. Уроки, которые хочется ждать. Язык, который ложится на губы легко.</p>
+      <p>Для тех, кто переезжает, строит бренд, заводит новые связи, растёт.</p>
+      <p>Ваша речь будет ясной, живой и притягательной — как вы сами.</p>
+    </div>
+  </section>
+
+  <!-- Types / Тарифы -->
+  <section id="types" class="types-section">
+    <canvas id="types-particles"></canvas>
+    <h2>Формат занятий</h2>
+    <div class="accordion-container">
+      <details class="accordion">
+        <summary><i class="bi bi-play-circle-fill"></i> Демо-урок</summary>
+        <div class="content">
+          15-минутный вводный урок:<br>
+          проверим ваш уровень,<br>
+          познакомимся с методикой<br>
+          и определим цели обучения.<br>
+          <p><strong>Цена: Бесплатно</strong></p>
+        </div>
+      </details>
+      <details class="accordion">
+        <summary><i class="bi bi-person-fill"></i> Индивидуальные занятия</summary>
+        <div class="content">
+          Персональный курс:<br>
+          гибкий график, фокус<br>
+          на ваших целях,<br>
+          подробная обратная связь.<br>
+          <p><strong>Цена: от 2 500 ₽/час</strong></p>
+        </div>
+      </details>
+      <details class="accordion">
+        <summary><i class="bi bi-people-fill"></i> Групповые занятия</summary>
+        <div class="content">
+          Группа до 5 человек:<br>
+          интерактивная практика,<br>
+          обмен опытом,<br>
+          мотивация однокурсников.<br>
+          <p><strong>Цена: от 1 200 ₽/час</strong></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Resources / Полезные материалы -->
+  <section id="resources">
+    <div class="resources-frame">
+      <h2>Полезные материалы</h2>
+      <div class="resource-cards">
+        <div class="resource-card">
+          <div class="info">
+            <h3>Чек-лист «10 способов учить слова»</h3>
+            <p>Краткий гид с проверенными техниками запоминания лексики.</p>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="info">
+            <h3>Шпаргалка по временам в английском</h3>
+            <p>Все временные формы с примерами на одной странице.</p>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="info">
+            <h3>Глоссарий фразовых глаголов</h3>
+            <p>150+ самых употребимых конструкции с разбором.</p>
+          </div>
+        </div>
+      </div>
+      <a href="#" class="resources-button"><i class="bi bi-telegram"></i> Получить статью</a>
+    </div>
+  </section>
+
+  <!-- Courses / GetCourse -->
+  <section id="courses">
+    <h2>Курсы на GetCourse</h2>
+    <p>Скоро запускаем углублённые онлайн-курсы: от базового до продвинутого уровня на платформе GetCourse. Оставьте заявку — подберём оптимальный тариф и расписание.</p>
+    <a href="#" class="courses-button"><i class="bi bi-journal-bookmark-fill"></i> Оставить заявку</a>
+  </section>
+
+  <!-- Reviews / Отзывы -->
+  <section id="reviews">
+    <h2>Отзывы</h2>
+    <div class="resource-cards">
+      <div class="resource-card">
+        <p>«Я думал, что никогда не заговорю без акцента, но уже через месяц общения с Алиной чувствовал себя свободно!»</p>
+        <p class="author">— Мария С.</p>
+      </div>
+      <div class="resource-card">
+        <p>«Уроки с ней — это всегда вдохновение. Я перешёл на новый уровень самопрезентации за полгода.»</p>
+        <p class="author">— Олег К.</p>
+      </div>
+      <div class="resource-card">
+        <p>«Процесс лёгкий и увлекательный, материалы — на уровне лучших бизнес-курсов.»</p>
+        <p class="author">— Елена В.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collaboration / Сотрудничество -->
+  <section id="collaboration">
+    <h2>Сотрудничество</h2>
+    <p>Ищете надёжного партнёра в сфере онлайн-образования?<br>Предлагаем совместные вебинары, курсы и корпоративные программы.</p>
+    <a href="#footer" class="collab-button"><i class="bi bi-handshake-fill"></i> Предложить сотрудничество</a>
+  </section>
+
+  <!-- Back to top -->
+  <button id="toTop" title="Наверх">↑</button>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <p>© 2025 Alina4Lang — Premium English Education</p>
+  </footer>
+
+  <script>
+    // Hero particles
+    (function(){
+      const c=document.getElementById('hero-stars'),ctx=c.getContext('2d'),stars=[];
+      function r(){ c.width=window.innerWidth; c.height=window.innerHeight; }
+      window.addEventListener('resize',r); r();
+      for(let i=0;i<80;i++) stars.push({
+        x:Math.random()*c.width, y:Math.random()*c.height,
+        r:Math.random()*1.2+0.5, a:Math.random()*0.5+0.2, d:Math.random()*0.02
+      });
+      (function d(){ ctx.clearRect(0,0,c.width,c.height);
+        stars.forEach(s=>{ ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,2*Math.PI);
+          ctx.fillStyle=`rgba(255,255,255,${s.a})`; ctx.fill();
+          s.a+=s.d; if(s.a<0.2||s.a>0.8) s.d*=-1;
+        }); requestAnimationFrame(d);
+      })();
+    })();
+
+    // Types particles
+    (function(){
+      const sec=document.getElementById('types'),
+            c=document.getElementById('types-particles'),ctx=c.getContext('2d'),dots=[];
+      function r(){ c.width=sec.clientWidth; c.height=sec.clientHeight;
+        c.style.top=sec.offsetTop+'px';c.style.left=sec.offsetLeft+'px'; }
+      window.addEventListener('resize',r); r();
+      for(let i=0;i<100;i++) dots.push({
+        x:Math.random()*c.width, y:Math.random()*c.height,
+        r:Math.random()*1+0.5, a:Math.random()*0.3+0.2, d:Math.random()*0.01
+      });
+      (function d(){ ctx.clearRect(0,0,c.width,c.height);
+        dots.forEach(d=>{ ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,2*Math.PI);
+          ctx.fillStyle=`rgba(176,132,204,${d.a})`; ctx.fill();
+          d.a+=d.d; if(d.a<0.2||d.a>0.5) d.d*=-1;
+        }); requestAnimationFrame(d);
+      })();
+    })();
+
+    // Back to top
+    const toTop=document.getElementById('toTop');
+    document.addEventListener('scroll',()=>{ toTop.style.display=window.scrollY>300?'flex':'none'; });
+    toTop.onclick=()=>window.scrollTo({ top:0, behavior:'smooth' });
+
+    // Burger toggle
+    document.getElementById('burger').onclick=()=>{
+      document.getElementById('nav-menu').classList.toggle('open');
+    };
+    document.querySelectorAll('nav.nav-menu a').forEach(a=>{
+      a.onclick=()=>document.getElementById('nav-menu').classList.remove('open');
+    });
+
+    // ScrollReveal
+    ScrollReveal().reveal('.hero-content',{ distance:'30px', origin:'bottom', duration:800 });
+    ScrollReveal().reveal('.accordion',{ interval:150, distance:'20px', origin:'bottom', duration:600 });
+    ScrollReveal().reveal('#resources .resources-frame',{ distance:'20px', origin:'bottom', duration:800 });
+    ScrollReveal().reveal('.resources-button',{ distance:'20px', origin:'bottom', duration:800, delay:200 });
+    ScrollReveal().reveal('#courses h2, #courses p, .courses-button',{ distance:'20px', origin:'bottom', duration:800, delay:200 });
+    ScrollReveal().reveal('#reviews h2, #reviews .resource-card',{ interval:150, distance:'20px', origin:'bottom', duration:600 });
+    ScrollReveal().reveal('#collaboration h2, #collaboration p, .collab-button',{ distance:'20px', origin:'bottom', duration:800, delay:200 });
+  </script>
+</body>
+</html>
